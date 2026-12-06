@@ -13,6 +13,7 @@
 //
 // Auth: MUAPI_API_KEY env var. In a Claude cloud session the egress proxy may inject
 // the x-api-key header for api.muapi.ai, in which case any placeholder value works.
+// Behind an HTTPS proxy, run with NODE_USE_ENV_PROXY=1 (Node >= 22.21): built-in fetch ignores HTTPS_PROXY otherwise.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -157,6 +158,8 @@ async function download(urls, dir, stem) {
 
 async function finish(result, opt, stem) {
   const urls = outputsOf(result);
+  if (urls.some(u => u.includes('/webassets/')) && !(result.cost?.amount_usd > 0))
+    console.error('warning: output is a Muapi stock/sample asset at $0 cost, not a real generation. Check the account has credits.');
   const files = opt.out ? await download(urls, opt.out, stem) : [];
   console.log(JSON.stringify({ request_id: result.id || result.request_id, status: result.status, outputs: urls, files }, null, 2));
 }

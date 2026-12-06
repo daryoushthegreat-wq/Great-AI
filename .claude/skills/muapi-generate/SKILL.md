@@ -16,6 +16,9 @@ Open-Higgsfield-AI (MIT). Paths below are relative to this skill's directory.
 - In a Claude cloud session, prefer saving the key as a network secret for host `api.muapi.ai`
   (header `x-api-key`, no prefix) via the credential form; the proxy injects it and the script's
   placeholder value is replaced. Never ask the user to paste the key into chat.
+- Behind an HTTPS proxy (Claude cloud sessions), run every command with `NODE_USE_ENV_PROXY=1 node --no-warnings scripts/muapi.mjs ...`; otherwise `fetch failed`.
+- Output files are served from a CloudFront host (e.g. `d3adwkbyhxyrtq.cloudfront.net`); it must be allowed by the network for `--out` downloads to work.
+- An output under `/webassets/` with `cost.amount_usd` 0 is a Muapi sample image, not a generation: the account likely has no credits.
 - 401/403 → key missing or wrong. 402 / "insufficient" → account out of credits. Tell the user; don't retry in a loop.
 
 ## Workflow
