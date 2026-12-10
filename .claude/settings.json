@@ -1,4 +1,11 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(.claude/vendor/install-c2patool.sh)",
+      "Bash(bash .claude/vendor/install-c2patool.sh)",
+      "Bash(c2patool *)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
