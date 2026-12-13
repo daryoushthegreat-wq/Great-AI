@@ -113,28 +113,35 @@ npm test
 
 ## Implementing a Tool Function
 
-When implementing a stub function:
+Two integration patterns exist. Pick one per tool and keep the existing validation and try-catch structure either way.
 
-1. Keep the existing input validation and try-catch structure
-2. Add TypeScript types to parameters and return type
-3. Use `node-fetch` for external HTTP calls (PubMed API, Medscape, etc.)
-4. Use `zod` to validate external API response shapes
-5. Return a well-typed result object
-6. Write tests in `tools.test.ts` that cover valid input, invalid input, and edge cases
+- **TypeSafe SDK (judgement over text or data)** — see `lab_interpreter`. Get the client from `getTypeSafeClient()`; never construct `TypeSafeClient` at module load, because that would make every import require `TYPESAFE_API_KEY`. Keep any ordered criteria tuple index-aligned with its label array (see `LAB_SEVERITY_CRITERIA` / `LAB_SEVERITY_LABELS`).
+- **External HTTP API** — for literature/guideline lookups (e.g. `pubmed_search`). Use `node-fetch` (see Known Issues: version not yet pinned) and validate the response with `zod`.
+- **Local computation** — tools that need no external service (e.g. `clinical_calculator`) should not call either.
 
-Example pattern for an HTTP-based tool:
+When implementing a stub:
+
+1. Keep the existing error message strings verbatim; tests assert on them. Add `zod` parsing of structured inputs after the existing guard, not instead of it.
+2. Define exported input and output types first, then annotate the parameters and an explicit return type.
+3. Write tests in `tools.test.ts`: the validation failures (each function is async, so use `await expect(fn(...)).rejects.toThrow('<exact message>')`), one success case, and the function's real boundaries (empty string, a `drugs` array with fewer than 2 items, an empty `results` array). Mock `getTypeSafeClient().systemOne` and `fetch`; tests must not need network access or `TYPESAFE_API_KEY`.
+
+Example pattern for an HTTP-based tool (NCBI E-utilities esearch; returns PubMed IDs only):
 ```typescript
 import fetch from 'node-fetch';
 import { z } from 'zod';
 
-const PubmedResultSchema = z.object({ ... });
+const EsearchResponseSchema = z.object({
+    esearchresult: z.object({ idlist: z.array(z.string()) }),
+});
 
-async function pubmed_search(query: string): Promise<PubmedResult[]> {
+async function pubmed_search(query: string): Promise<string[]> {
     if (!query) throw new Error('Query is required for PubMed search.');
     try {
-        const response = await fetch(`https://...`);
-        const data = await response.json();
-        return PubmedResultSchema.array().parse(data);
+        const url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi'
+            + `?db=pubmed&retmode=json&term=${encodeURIComponent(query)}`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`PubMed search failed: ${response.status}`);
+        return EsearchResponseSchema.parse(await response.json()).esearchresult.idlist;
     } catch (error) {
         console.error('PubMed search error:', error);
         throw error;
@@ -144,16 +151,20 @@ async function pubmed_search(query: string): Promise<PubmedResult[]> {
 
 ## Git Workflow
 
-- Feature branch: `claude/add-claude-documentation-aowWK`
-- Remote: `daryoushthegreat-wq/Great-AI`
-- Commit with descriptive messages describing intent, not just what changed
+- Branches: one `claude/<short-topic>` branch per task (cloud sessions are assigned one); never reuse a branch whose work has merged
+- Remote: `origin` → GitHub `daryoushthegreat-wq/Great-AI`
+- Write commit messages that state intent, not only the change
 - Push with: `git push -u origin <branch-name>`
 
 ## Known Issues / TODOs
 
-1. **All tool functions are stubs** — logic marked `// Implement X logic here` needs to be written
-2. **`tools.test.ts` is misaligned** — imports and test cases don't match `tools.ts` exports; rewrite before running tests
-3. **No `tsconfig.json`** — TypeScript compilation is not configured; add before building
-4. **No type annotations** — parameters and return types are implicit `any`; add proper types when implementing
+1. **7 of 8 tool functions are stubs** — every tool except `lab_interpreter` has an `// Implement ... logic` comment inside its `try` block (the wording varies per function)
+2. **`tools.test.ts` is misaligned and has no runner** — it imports a non-existent `clinicalTools` and tests `toolA`/`toolB`. Rewriting it is not enough: the only test dependency is `testing@^0.4.0`; the `jest` script suggested above also needs `jest`, `ts-jest` and `@types/jest` installed.
+3. **No `tsconfig.json`** — compilation is not configured. Decide the module system first: `node-fetch` is declared as `>=2.6.0`, which installs v3 (ES modules only) and conflicts with a CommonJS build; either pin `node-fetch@^2` (then also add `@types/node-fetch` and set `esModuleInterop`) or drop it for Node 18+'s built-in `fetch`.
+4. **Stubs have no type annotations** — parameters and return types of the 7 stubs are implicit `any`; follow `lab_interpreter` (`LabResult[]` → `Promise<LabInterpretation[]>`) as the typed reference
 5. **No npm scripts** — `package.json` has no `scripts` field; add `build`, `test`, `dev`
-6. **No `.gitignore`** — `node_modules/`, `dist/`, and `.env` files should be excluded
+6. **No `.gitignore`** — `node_modules/`, `dist/`, and `.env` files should be excluded (`.env` holds `TYPESAFE_API_KEY`)
+7. **Data sources undecided** — `guideline_search` and `drug_interaction_check` have no chosen API; `medscape_lookup` cannot be built as named because Medscape has no public API (pick a licensed or open drug database, or rename the tool). Record the choice here when made.
+8. **Undefined inputs/outputs** — the `values` shape and formula list for `clinical_calculator`, the output format of `generate_clinical_report`, and a PPTX library for `generate_pptx` (none is in `package.json`) are not yet chosen.
+9. **`TYPESAFE_API_KEY` required at call time** — `lab_interpreter` fails without it; `@typesafe-ai/sdk` is a dependency but is not listed under Technology Stack.
+10. **`lab_interpreter` risks** — probabilities are mapped to labels by `Object.values()` order (depends on the SDK's key order); `Promise.all` fails the whole batch if one result fails; `LabResult` fields are not validated at runtime; the returned score indexes `LAB_SEVERITY_LABELS` without a bounds check.

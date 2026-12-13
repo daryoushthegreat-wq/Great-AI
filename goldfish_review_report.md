@@ -1,3 +1,5 @@
+Status: resolved (11 PROPOSE FIX applied to CLAUDE.md; 5 DECLINE recorded)
+
 # Goldfish Annotated Review Report
 
 **Target:** `CLAUDE.md` (lines 114–159)
