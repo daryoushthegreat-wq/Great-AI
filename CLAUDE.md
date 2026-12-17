@@ -50,7 +50,9 @@ Great-AI/
 │   └── site-template.html    # Page shell; data is injected from the validated corpora
 ├── .claude/
 │   ├── settings.json         # Registers the SessionStart hook
-│   └── hooks/session-start.sh  # Installs typesafe + claude-code-setup plugins when CLAUDE_CODE_REMOTE=true
+│   └── hooks/session-start.sh  # Installs the pinned plugins below when CLAUDE_CODE_REMOTE=true
+├── .claude-plugin/
+│   └── marketplace.json      # Repo-local marketplace; every third-party plugin pinned to a reviewed sha
 ├── dist/                 # tsc output, gitignored; tests run from here
 ├── tsconfig.json
 ├── package.json
@@ -174,6 +176,92 @@ Conventions for this pair:
   never by hand, and record in `licenceBasis` whatever about the licence is inferred rather
   than stated. VA/DoD is treated as a US federal work because the document carries no
   copyright notice; that is an inference, and the fixture says so.
+
+## Claude Code Plugins
+
+Plugins install only from this repo's own marketplace, `.claude-plugin/marketplace.json`,
+never from a marketplace that tracks an author's default branch. Each entry pins a commit `sha`
+whose contents were reviewed before pinning, so an upstream push changes nothing until someone
+reviews the new commit and changes the sha here.
+
+| Plugin | Upstream | Pinned |
+|---|---|---|
+| `typesafe@great-ai` | typesafe-ai/skills | `302eea6` (v0.6.2) |
+| `automation-recommender@great-ai` | anthropics/claude-plugins-official `plugins/claude-code-setup` | `0fbfda5` (v1.0.0) |
+
+`claude-code-setup` is renamed because a third-party marketplace may not publish a `claude-`
+name; its skill is `automation-recommender:claude-automation-recommender`.
+
+To update a plugin: diff the new upstream commit against the pinned one, read every changed
+file (above all any new `hooks/`, `.mcp.json`, scripts or `commands/`), then change the sha and
+version in one commit and run `claude plugin validate .`.
+
+## Coding Guidelines
+
+Copied verbatim (headings demoted one level) from the `karpathy-guidelines` skill in
+[forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills)
+at commit `2c606141936f1eeef17fa3043a72095b4765b9c2`, declared MIT. That plugin was text only,
+so it is inlined here instead of installed from a repo that tracks its author's latest push.
+
+Behavioral guidelines to reduce common LLM coding mistakes, derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on LLM coding pitfalls.
+
+**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+
+### 1. Think Before Coding
+
+**Don't assume. Don't hide confusion. Surface tradeoffs.**
+
+Before implementing:
+- State your assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them - don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
+
+### 2. Simplicity First
+
+**Minimum code that solves the problem. Nothing speculative.**
+
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No "flexibility" or "configurability" that wasn't requested.
+- No error handling for impossible scenarios.
+- If you write 200 lines and it could be 50, rewrite it.
+
+Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+
+### 3. Surgical Changes
+
+**Touch only what you must. Clean up only your own mess.**
+
+When editing existing code:
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- If you notice unrelated dead code, mention it - don't delete it.
+
+When your changes create orphans:
+- Remove imports/variables/functions that YOUR changes made unused.
+- Don't remove pre-existing dead code unless asked.
+
+The test: Every changed line should trace directly to the user's request.
+
+### 4. Goal-Driven Execution
+
+**Define success criteria. Loop until verified.**
+
+Transform tasks into verifiable goals:
+- "Add validation" → "Write tests for invalid inputs, then make them pass"
+- "Fix the bug" → "Write a test that reproduces it, then make it pass"
+- "Refactor X" → "Ensure tests pass before and after"
+
+For multi-step tasks, state a brief plan:
+```
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+```
+
+Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
 ## Conventions
 

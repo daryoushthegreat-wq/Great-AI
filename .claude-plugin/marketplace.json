@@ -1,0 +1,32 @@
+{
+  "name": "great-ai",
+  "owner": {
+    "name": "Great-AI maintainers"
+  },
+  "metadata": {
+    "description": "Third-party Claude Code plugins used by Great-AI, each pinned to a commit that was reviewed before pinning. Change a sha only in a reviewed commit."
+  },
+  "plugins": [
+    {
+      "name": "typesafe",
+      "description": "TypeSafe System One integration guidance (v0.6.2, reviewed 2026-12-17: one SKILL.md, no code, hooks or MCP servers).",
+      "version": "0.6.2",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/typesafe-ai/skills.git",
+        "sha": "302eea662c54bca6730873fe245bec1d69ebc23d"
+      }
+    },
+    {
+      "name": "automation-recommender",
+      "description": "Anthropic's claude-code-setup plugin, renamed because third-party marketplaces may not use the claude- prefix (v1.0.0, reviewed 2026-12-17: SKILL.md and reference docs, no code, hooks or MCP servers).",
+      "version": "1.0.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "plugins/claude-code-setup",
+        "sha": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
+      }
+    }
+  ]
+}
