@@ -196,6 +196,70 @@ To update a plugin: diff the new upstream commit against the pinned one, read ev
 file (above all any new `hooks/`, `.mcp.json`, scripts or `commands/`), then change the sha and
 version in one commit and run `claude plugin validate .`.
 
+## Skills and Commands
+
+Skills load on their own when a task matches. Type the command to force one. Only the first
+table is pinned by this repo. The others come from Claude Code itself or from the account's
+synced skills, so they can change or disappear without a commit here. If one does not respond,
+ask Claude to list the skills available in the session. Snapshot taken 2026-12-17.
+
+**Project plugins (pinned, installed by the SessionStart hook)**
+
+| Command | Use when |
+|---|---|
+| `/typesafe:typesafe-ai` | Building, reviewing or debugging TypeSafe/Jev questions, state or thresholds |
+| `/automation-recommender:claude-automation-recommender` | Asking which hooks, skills, MCP servers or subagents this repo should use |
+
+**Built into Claude Code**
+
+| Command | Use when |
+|---|---|
+| `/code-review` | Reviewing the current diff or a PR for bugs (`--fix` applies, `--comment` posts) |
+| `/security-review` | Security review of the pending changes on this branch |
+| `/simplify` | Cleaning up changed code for reuse and simplicity (not bug hunting) |
+| `/run` | Launching the app or site to see a change working |
+| `/init` | Regenerating a CLAUDE.md from scratch (this file is hand-maintained; avoid) |
+| `/loop` | Repeating a prompt on an interval, e.g. `/loop 30m npm test` |
+| `/claude-api` | Anything that calls the Claude API or Anthropic SDK |
+| `/dataviz` | Any chart, graph or dashboard |
+| `/update-config` | settings.json changes: permissions, hooks, env vars |
+| `/fewer-permission-prompts` | Allow-listing read-only commands that keep prompting |
+| `/session-start-hook` | Creating or changing `.claude/hooks/session-start.sh` |
+| `/plugin-authoring` | Building a mod: theme, status line, slash command, tool hook |
+| `/keybindings-help` | Changing keyboard shortcuts |
+| `/artifact-design` | Before publishing any Artifact page |
+| `/artifact-diagramming` | Diagrams inside an Artifact |
+| `/artifact-capabilities` | An Artifact that needs live data, shared state or file storage |
+
+**Anthropic skills synced to the account**
+
+| Command | Use when |
+|---|---|
+| `/anthropic-skills:pdf` | Reading, filling, merging or creating PDFs |
+| `/anthropic-skills:docx` | Word files |
+| `/anthropic-skills:xlsx` | Excel/CSV files as the deliverable |
+| `/anthropic-skills:pptx` | PowerPoint files (compare `generate_pptx` in `tools.ts`) |
+| `/anthropic-skills:docs` | Shareable, editable documents (not a file format) |
+| `/anthropic-skills:google-workspace` | Creating or editing Google Docs, Sheets or Slides |
+| `/anthropic-skills:deep-research` | Multi-source research report, e.g. a guideline landscape |
+| `/anthropic-skills:skill-creator` | Writing or testing a new skill |
+| `/anthropic-skills:artifact-emulator` | Checking how a published page looks |
+| `/anthropic-skills:import-memory` | Importing memory from another assistant |
+| `/anthropic-skills:morning` | Morning brief |
+| `/anthropic-skills:built-in-browser`, `/anthropic-skills:chrome-browser`, `/anthropic-skills:computer-use` | Desktop app only: browsing or controlling your computer |
+| `/anthropic-skills:iphone-widget-builder`, `/anthropic-skills:android-widget-builder` | Claude app Home Screen widgets |
+
+**Your own synced skills**
+
+| Command | Use when |
+|---|---|
+| `/anthropic-skills:human` | Making text read human at the structural level |
+| `/anthropic-skills:write-like-a-human` | Removing AI-writing tells from prose |
+| `/anthropic-skills:self-assessment` | Claude Code skill quiz and learning path |
+
+**Not a skill:** the Coding Guidelines below are always on in this repo. To stress them on a
+task, say "follow the Coding Guidelines in CLAUDE.md".
+
 ## Coding Guidelines
 
 Copied verbatim (headings demoted one level) from the `karpathy-guidelines` skill in
