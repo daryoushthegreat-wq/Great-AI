@@ -17,9 +17,128 @@
         "source": "github",
         "repo": "forrestchang/andrej-karpathy-skills"
       }
+    },
+    "egm": {
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model",
+        "ref": "c78ce56752ee0b15feacc182cb7cd92c4e58b0e8"
+      }
+    },
+    "mattpocock": {
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills",
+        "ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "instagram-agent-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Jakeschincariol/instagram-agent-skill",
+        "ref": "d03c56bb598be770c60b201f94237e5d1a4268a6"
+      }
+    },
+    "agricidaniel-claude-seo": {
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo",
+        "ref": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+      }
+    },
+    "career-ops": {
+      "source": {
+        "source": "github",
+        "repo": "career-ops-hq/career-ops",
+        "ref": "1f2d03d80325767c348ae8582e863834b4f06696"
+      }
+    },
+    "founder-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Jakeschincariol/founder-skill",
+        "ref": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"
+      }
+    },
+    "hyperframes": {
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes",
+        "ref": "ee101a5a58e621c75183987f2b019fdb92af1313"
+      }
+    },
+    "lemolab": {
+      "source": {
+        "source": "github",
+        "repo": "lemomo-ai/lemo-opuscar",
+        "ref": "439b98af08b04400f8fd8a8dd19cd773c0c96532"
+      }
+    },
+    "mcp-for-blender": {
+      "source": {
+        "source": "github",
+        "repo": "ahujasid/mcp-for-blender",
+        "ref": "4cae3ff6fd797c89a04a954a27f837d7dbcebc78"
+      }
+    },
+    "earshot": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/earshot",
+        "ref": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"
+      }
+    },
+    "last30days-skill": {
+      "source": {
+        "source": "github",
+        "repo": "mvanhorn/last30days-skill",
+        "ref": "736e2ea715d52645f14542f448980166d49d5a05"
+      }
+    },
+    "heydamir": {
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop",
+        "ref": "896748a3220f50b16070b065941d9abba9e9b4f3"
+      }
+    },
+    "rea": {
+      "source": {
+        "source": "github",
+        "repo": "morluto/rea",
+        "ref": "63eaa2f142b9a31086df640fd24f19c961d5abf0"
+      }
+    },
+    "replica-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Jakeschincariol/replica-skill",
+        "ref": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51"
+      }
     }
   },
   "enabledPlugins": {
-    "andrej-karpathy-skills@karpathy-skills": true
+    "andrej-karpathy-skills@karpathy-skills": true,
+    "egm@egm": true,
+    "mattpocock-skills@mattpocock": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "instagram-agent@instagram-agent-skill": true,
+    "claude-seo@agricidaniel-claude-seo": true,
+    "career-ops@career-ops": true,
+    "founder-skill@founder-skill": true,
+    "hyperframes@hyperframes": true,
+    "lemo-opuscar@lemolab": true,
+    "mcp-for-blender@mcp-for-blender": true,
+    "earshot@earshot": true,
+    "last30days@last30days-skill": true,
+    "unslop@heydamir": true,
+    "rea@rea": true,
+    "replica-skill@replica-skill": true
   }
 }
