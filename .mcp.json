@@ -5,7 +5,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@magicuidesign/mcp@latest"
+        "@magicuidesign/mcp@2.1.2"
       ],
       "env": {}
     }
